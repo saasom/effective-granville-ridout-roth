@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EffectiveGranville.effective_granville",
+    "EffectiveGranville.effective_granville_additive",
+    "EffectiveGranville.effective_ridout",
+    "EffectiveGranville.effective_roth",
+    "EffectiveGranville.effective_roth_unreduced"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

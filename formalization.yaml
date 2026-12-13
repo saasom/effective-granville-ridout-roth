@@ -1,0 +1,151 @@
+version: "v0.4"
+result_origin: original
+
+project:
+  name: "Effective Granville, Ridout, and Roth inequalities via whole-value scalar Bézout clearing"
+  description: >-
+    We give two uniform radical bounds for squarefree binary forms, a finite-place
+    Ridout inequality and Roth inequalities for reduced and unreduced fractions.
+    Write h = 1 + log ∑ᵢ |fᵢ| for the coefficient height of f. All logs are natural.
+    For 0 < ε ≤ 1 let m = ⌈1/ε⌉ and write R(d,m) for the explicit multiplier
+    granvilleCutoff in Challenge.lean. For a primitive squarefree integral binary
+    form F of degree d ≥ 2, put f = F(X,1). At coprime integers a,q with F(a,q) ≠ 0
+    let H = log max(|a|,|q|) and N = log rad |F(a,q)|, counting each prime once.
+    We prove (d − 2 − ε)H < N when H > h R(d,m), and (d − 2 − ε)H < N + d h R(d,m)
+    at every height. For a primitive irreducible f in ℤ[X] of degree d ≥ 2,
+    a real root α and coprime integers a,q with q > 0, we prove
+    |α − a/q| > q^(-2−ε) when log q > h R(d,m). For a ≠ 0 and any finite set
+    S of primes, we prove |α − a/q| ∏_{ℓ∈S} (|a|_ℓ |q|_ℓ) > q^(-2−ε)
+    when log q > (h + ∑_{ℓ∈S} log ℓ) R(d+2,m), with |ℓ|_ℓ = 1/ℓ.
+    Finally, for any natural n (including zero), any integer polynomial f of degree d ≥ 2
+    irreducible over ℚ, any real root α and any integers x,y with y > 0,
+    we prove |α − x/y| > y^(-2−1/(n+1)) when log y > d(h R(d,n+1) + 3h).
+    This last bound requires neither coprimality nor primitive coefficients.
+  authors: ["Sigurd Høystad"]
+  responsible_maintainers: ["Sigurd Høystad"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Effective Granville, Ridout, and Roth inequalities via whole-value scalar Bézout clearing"
+    type: original-proof
+    relationship: other
+    note: >-
+      This formalization is the first public presentation of these explicit
+      uniform effective theorems and the whole-value scalar Bézout clearing
+      reduction. The radical bounds give the reduced approximation results.
+      Integral trace descent and a small-denominator estimate give the
+      unreduced Roth bound.
+  - title: "Vojta's conjecture and strong Bombieri–Lang"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: other
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf"
+    location: "11 December 2026"
+    note: >-
+      [V] provides the integer probe obstruction (Theorem 3.1), threshold
+      estimates (Lemma 5.4), derivative elimination (Lemma 6.3), two
+      representatives (Proposition 7.3), Taylor pairing (Lemma 7.4) and the
+      scales in Appendix A. We invoke the imported Lean theorem proving
+      ProbeObstruction, with its own quantitative hypotheses. The relationship
+      records use of a proved input to the new inequalities.
+  - title: "The abc conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: other
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    location: "11 December 2026"
+    note: >-
+      [W] supplies the Witt-ring substitution, counting and power-translation
+      methods of Lemmas 2.2, 3.2 and 3.3 used through imported OAI modules.
+      Theorem B treats moving binary forms over number fields without claiming
+      effective error constants. We cite it for comparison. The proof does
+      not assume an abc inequality.
+  - title: "Rational approximations to algebraic numbers"
+    authors: ["Klaus Friedrich Roth"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1112/S0025579300000644"
+    location: "Mathematika, Vol. 2, Issue 1 (1955), pp. 1–20; Corrigendum, Vol. 2, Issue 2 (1955), p. 168 (https://doi.org/10.1112/S0025579300000826)"
+  - title: "Rational approximations to algebraic numbers"
+    authors: ["D. Ridout"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1112/S0025579300001182"
+    location: "Mathematika, Vol. 4, Issue 2 (1957), pp. 125–131"
+  - title: "ABC allows us to count squarefrees"
+    authors: ["Andrew Granville"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1155/S1073792898000592"
+    location: "International Mathematics Research Notices, Vol. 1998, Issue 19 (1998), pp. 991–1009"
+  - title: "Sur des classes très-étendues de quantités dont la valeur n'est ni algébrique, ni même réductible à des irrationnelles algébriques"
+    authors: ["Joseph Liouville"]
+    type: paper
+    relationship: background
+    location: "Comptes Rendus Hebdomadaires des Séances de l'Académie des Sciences, Vol. 18 (1844), pp. 883–885 and 910–911"
+
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory"
+    relationship: builds-on
+    note: >-
+      We ported 499 Apache-2.0 OAI modules to Lean 4.35.0, including the integer
+      obstruction and auxiliary polynomial machinery. THIRD_PARTY_NOTICES.md
+      lists the 12 modules with compatibility edits. The other 487 are unchanged.
+  - id: "https://alpo.ge/statements_only.tar.gz"
+    relationship: other
+    note: >-
+      Alpöge's EffectiveRidout.lean and EffectiveRoth.lean are comparison
+      statements only. Their hypotheses differ and their numerical cutoffs
+      are smaller. No proofs are imported from this archive.
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J68", "11N32", "11J25"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon", "GPT-6.3 Astra"]
+      framework: "ChatGPT and OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel and con-ron"
+  notes: >-
+    Under Sigurd Høystad's direction, Gemini Neon and GPT-6.3 Astra (via ChatGPT and OpenAI Codex)
+    contributed to mathematical exploration, proof refinement, Lean 4 formalization,
+    dependency porting, documentation and preflight verification.
+
+status:
+  scope: >-
+    Solution.lean proves all five declarations in Challenge.lean. The explicit
+    multiplier is noncomputable in Lean. The finite targets are the two coordinate
+    factors. No evaluator or smaller comparison cutoff is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "EffectiveGranville.effective_granville"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "EffectiveGranville.effective_granville_additive"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "EffectiveGranville.effective_ridout"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "EffectiveGranville.effective_roth"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "EffectiveGranville.effective_roth_unreduced"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Local agent review of the statements, source relationships and proofs,
+    with kernel checks and independent replay. No peer review or comprehensive
+    literature search is claimed.
